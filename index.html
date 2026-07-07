@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender Pendidikan - Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- APP SHELL -->
+<div id="app">
+
+  <!-- SIDEBAR EDITOR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">📅</div>
+      <h1>Kalender<br><span>Pendidikan</span></h1>
+    </div>
+
+    <div class="sidebar-body">
+
+      <!-- TAB NAVIGATION -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="sekolah">🏫 Sekolah</button>
+        <button class="tab-btn" data-tab="semester">📆 Semester</button>
+        <button class="tab-btn" data-tab="keterangan">🏷️ Keterangan</button>
+        <button class="tab-btn" data-tab="layout">📄 Layout</button>
+      </div>
+
+      <!-- TAB: SEKOLAH -->
+      <div class="tab-panel active" id="tab-sekolah">
+        <div class="form-group">
+          <label>Nama Sekolah</label>
+          <input type="text" id="namaSekolah" value="SMP NEGERI 1" placeholder="SMP NEGERI .....">
+        </div>
+        <div class="form-group">
+          <label>Tahun Ajaran</label>
+          <div class="row-2">
+            <input type="number" id="tahunAwal" value="2025" min="2020" max="2050">
+            <span class="divider">/</span>
+            <input type="number" id="tahunAkhir" value="2026" min="2020" max="2050">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nama Kepala Sekolah</label>
+          <input type="text" id="namaKepsek" value="Drs. H. AHMAD FAUZI, M.Pd." placeholder="Nama Kepala Sekolah">
+        </div>
+        <div class="form-group">
+          <label>NIP Kepala Sekolah</label>
+          <input type="text" id="nipKepsek" value="19700515 199703 1 001" placeholder="NIP Kepala Sekolah">
+        </div>
+        <div class="form-group">
+          <label>Kota / Kabupaten</label>
+          <input type="text" id="kotaKepsek" value="Bandung" placeholder="Nama Kota">
+        </div>
+      </div>
+
+      <!-- TAB: SEMESTER -->
+      <div class="tab-panel" id="tab-semester">
+        <div class="semester-toggle">
+          <button class="sem-btn active" data-sem="1">Semester 1</button>
+          <button class="sem-btn" data-sem="2">Semester 2</button>
+        </div>
+
+        <div id="sem1-config">
+          <div class="form-group">
+            <label>Bulan Mulai Semester 1</label>
+            <div class="row-2">
+              <select id="sem1StartMonth">
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+              </select>
+              <select id="sem1StartYear">
+                <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bulan Akhir Semester 1</label>
+            <div class="row-2">
+              <select id="sem1EndMonth">
+                <option value="11">Desember</option>
+                <option value="10">November</option>
+              </select>
+              <select id="sem1EndYear">
+                <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="sem2-config" style="display:none">
+          <div class="form-group">
+            <label>Bulan Mulai Semester 2</label>
+            <div class="row-2">
+              <select id="sem2StartMonth">
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+              </select>
+              <select id="sem2StartYear">
+                <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bulan Akhir Semester 2</label>
+            <div class="row-2">
+              <select id="sem2EndMonth">
+                <option value="5">Juni</option>
+                <option value="4">Mei</option>
+              </select>
+              <select id="sem2EndYear">
+                <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: KETERANGAN -->
+      <div class="tab-panel" id="tab-keterangan">
+        <div class="keterangan-header">
+          <h3>Tambah Keterangan</h3>
+          <p class="hint">Tandai tanggal dengan warna & ikon, lalu beri keterangan.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Keterangan</label>
+          <input type="text" id="ketNama" placeholder="cth: Libur Hari Raya Idul Fitri">
+        </div>
+        <div class="form-group">
+          <label>Ikon</label>
+          <div class="icon-picker" id="iconPicker">
+            <button class="icon-btn active" data-icon="⭐">⭐</button>
+            <button class="icon-btn" data-icon="🔴">🔴</button>
+            <button class="icon-btn" data-icon="🟡">🟡</button>
+            <button class="icon-btn" data-icon="🟢">🟢</button>
+            <button class="icon-btn" data-icon="🏫">🏫</button>
+            <button class="icon-btn" data-icon="📚">📚</button>
+            <button class="icon-btn" data-icon="✏️">✏️</button>
+            <button class="icon-btn" data-icon="🎓">🎓</button>
+            <button class="icon-btn" data-icon="🏆">🏆</button>
+            <button class="icon-btn" data-icon="🎉">🎉</button>
+            <button class="icon-btn" data-icon="🕌">🕌</button>
+            <button class="icon-btn" data-icon="⛪">⛪</button>
+            <button class="icon-btn" data-icon="🏖️">🏖️</button>
+            <button class="icon-btn" data-icon="🏥">🏥</button>
+            <button class="icon-btn" data-icon="📝">📝</button>
+            <button class="icon-btn" data-icon="🎨">🎨</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Warna Latar</label>
+          <div class="color-picker" id="colorPicker">
+            <button class="color-btn active" data-color="#ff6b6b" style="background:#ff6b6b"></button>
+            <button class="color-btn" data-color="#ffd93d" style="background:#ffd93d"></button>
+            <button class="color-btn" data-color="#6bcb77" style="background:#6bcb77"></button>
+            <button class="color-btn" data-color="#4d96ff" style="background:#4d96ff"></button>
+            <button class="color-btn" data-color="#c77dff" style="background:#c77dff"></button>
+            <button class="color-btn" data-color="#ff9f1c" style="background:#ff9f1c"></button>
+            <button class="color-btn" data-color="#2ec4b6" style="background:#2ec4b6"></button>
+            <button class="color-btn" data-color="#e63946" style="background:#e63946"></button>
+            <button class="color-btn" data-color="#a8dadc" style="background:#a8dadc"></button>
+            <button class="color-btn" data-color="#f4a261" style="background:#f4a261"></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <div class="date-type-toggle">
+            <button class="date-type-btn active" data-type="single">Tanggal Tunggal</button>
+            <button class="date-type-btn" data-type="range">Rentang Tanggal</button>
+          </div>
+          <div id="date-single">
+            <input type="date" id="ketTanggal">
+          </div>
+          <div id="date-range" style="display:none">
+            <div class="row-2">
+              <input type="date" id="ketTanggalMulai" placeholder="Mulai">
+              <input type="date" id="ketTanggalAkhir" placeholder="Akhir">
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" id="btnTambahKet">+ Tambah Keterangan</button>
+
+        <div id="keteranganList" class="keterangan-list"></div>
+      </div>
+
+      <!-- TAB: LAYOUT -->
+      <div class="tab-panel" id="tab-layout">
+        <div class="form-group">
+          <label>Ukuran Kertas</label>
+          <select id="ukuranKertas">
+            <option value="F4">F4 (21.5 × 33 cm)</option>
+            <option value="A4">A4 (21 × 29.7 cm)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Orientasi Cetak</label>
+          <div class="orientation-toggle">
+            <button class="ori-btn active" data-ori="portrait">◻ Portrait</button>
+            <button class="ori-btn" data-ori="landscape">▭ Landscape</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Margin (cm)</label>
+          <div class="margin-grid">
+            <div></div>
+            <div><label class="mini-label">Atas</label><input type="number" class="margin-input" id="marginTop" value="1.5" step="0.1" min="0.5" max="5"></div>
+            <div></div>
+            <div><label class="mini-label">Kiri</label><input type="number" class="margin-input" id="marginLeft" value="2" step="0.1" min="0.5" max="5"></div>
+            <div class="margin-center">🗋</div>
+            <div><label class="mini-label">Kanan</label><input type="number" class="margin-input" id="marginRight" value="1.5" step="0.1" min="0.5" max="5"></div>
+            <div></div>
+            <div><label class="mini-label">Bawah</label><input type="number" class="margin-input" id="marginBottom" value="1.5" step="0.1" min="0.5" max="5"></div>
+            <div></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Semester yang Ditampilkan</label>
+          <select id="semesterTampil">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="both">Keduanya (2 Halaman)</option>
+          </select>
+        </div>
+      </div>
+
+    </div><!-- /sidebar-body -->
+
+    <div class="sidebar-footer">
+      <button class="btn-preview" id="btnPreview">👁 Preview Cetak</button>
+      <button class="btn-print" id="btnPrint">🖨 Cetak / PDF</button>
+    </div>
+  </aside>
+
+  <!-- MAIN PREVIEW -->
+  <main id="main-preview">
+    <div class="preview-toolbar">
+      <span class="preview-label">Preview Kalender</span>
+      <div class="preview-actions">
+        <button class="tool-btn active" id="btnSem1">Semester 1</button>
+        <button class="tool-btn" id="btnSem2">Semester 2</button>
+        <button class="tool-btn" id="btnZoomOut">−</button>
+        <span id="zoomLevel">80%</span>
+        <button class="tool-btn" id="btnZoomIn">+</button>
+      </div>
+    </div>
+
+    <div id="preview-container">
+      <div id="preview-scale-wrapper">
+        <div id="kalender-page" class="kalender-page">
+          <!-- Generated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div><!-- /app -->
+
+<!-- PRINT CONTAINER (hidden, only for printing) -->
+<div id="print-area" style="display:none"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
